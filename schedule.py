@@ -61,7 +61,36 @@ def permutation(counts, coords, seed=42, margin=32):
     return np.r_[np.asarray(order, dtype=int), rng.permutation(np.flatnonzero(~used))]
 
 
-def villa_order(mask, patches, exclude=None, seed=42):
+def phase_first(counts, coords, seed=42, margin=32):
+    """Use the phase order for the first quarter, then cover remaining gaps.
+
+    The 128-pixel grid has four parity classes. Within each class the
+    256-pixel windows do not overlap. Preserve every input row, including
+    repeated coordinates, and apply the original greedy rule to the tail.
+    """
+    c = np.asarray(coords)
+    if not c.size and not len(c):
+        return np.empty(0, dtype=int)
+    pieces = footprints(counts, c, margin)
+    if (c % 128).any():
+        raise ValueError("phase_first requires a 128-pixel grid")
+    budget = len(c) // 4
+    if not budget:
+        return permutation(counts, c, seed, margin)
+    weights = np.array([int(counts.ravel()[p].sum()) for p in pieces])
+    y, x = (c.astype(np.int64) // 128).T
+    groups = (y % 2) * 2 + x % 2
+    phases = np.argsort(-np.bincount(groups, weights=weights), kind="stable")
+    dense = np.argsort(-weights, kind="stable")
+    first = np.concatenate([dense[groups[dense] == g] for g in phases])[:budget]
+    left = counts.copy(order="C")
+    left.ravel()[np.concatenate([pieces[i] for i in first])] = 0
+    rest = np.setdiff1d(np.arange(len(c)), first)
+    tail = permutation(left, c[rest], seed, margin)
+    return np.r_[first, rest[tail]]
+
+
+def villa_order(mask, patches, exclude=None, seed=42, *, start_with_phase=False):
     """Indices for one already-filtered training segment, native scale."""
     rows = list(patches)
     if not rows:
@@ -83,7 +112,8 @@ def villa_order(mask, patches, exclude=None, seed=42):
     if getattr(rows[0].segment, "validation_mask", None) is not None and not exclude:
         raise ValueError("supply the matching validation exclusion TIFF")
     a, _ = cells(mask, exclude=exclude)
-    return permutation(a, coords, seed).tolist()
+    order = phase_first if start_with_phase else permutation
+    return order(a, coords, seed).tolist()
 
 
 if __name__ == "__main__":
@@ -98,6 +128,8 @@ if __name__ == "__main__":
         "--coords", help="CSV, two columns y,x without header, native pixels"
     )
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--phase-first", action="store_true",
+                        help="start with a quarter in phase order (128 px grid)")
     args = parser.parse_args()
     a, _ = cells(args.mask, exclude=args.exclude)
     c = (
@@ -105,7 +137,8 @@ if __name__ == "__main__":
         if not args.coords
         else np.loadtxt(args.coords, delimiter=",", dtype=int, ndmin=2)
     )
-    idx = permutation(a, c, args.seed)
+    order = phase_first if args.phase_first else permutation
+    idx = order(a, c, args.seed)
     with open(args.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["dataset_index", "y", "x"])

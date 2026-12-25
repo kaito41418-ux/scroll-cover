@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="508" viewBox="0 0 1040 508" role="img">
+<title>Marked ink coverage on six scroll segments with the 5% discovery gate</title>
+<rect width="1040" height="508" fill="#fbfaf6"/>
+<g font-family="Arial, sans-serif">
+<text x="32" y="44" font-size="26" font-weight="700" fill="#24383d" text-anchor="start">How much marked ink reaches a crop interior?</text>
+<text x="32" y="75" font-size="16" font-weight="400" fill="#24383d" text-anchor="start">5% discovery gate   /   256 × 256 crops   /   192 × 192 interiors</text>
+<text x="32" y="119" font-size="16" font-weight="700" fill="#24383d" text-anchor="start">Segment</text>
+<text x="183" y="119" font-size="16" font-weight="700" fill="#24383d" text-anchor="start">Ink reached with half the crops</text>
+<text x="729" y="119" font-size="16" font-weight="700" fill="#24383d" text-anchor="start">Crops to reach 80% of ink</text>
+<text x="733" y="148" font-size="15" font-weight="700" fill="#93421d" text-anchor="start">Greedy</text>
+<text x="828" y="148" font-size="15" font-weight="700" fill="#006659" text-anchor="start">Phase first</text>
+<text x="952" y="148" font-size="15" font-weight="700" fill="#24383d" text-anchor="start">Saved</text>
+<rect x="20" y="402" width="1000" height="54" rx="7" fill="#e1f1ed"/>
+<text x="183" y="148" font-size="14" font-weight="400" fill="#24383d" text-anchor="middle">70%</text>
+<path d="M183 158V448" stroke="#d6d8d3"/>
+<text x="283" y="148" font-size="14" font-weight="400" fill="#24383d" text-anchor="middle">75%</text>
+<path d="M283 158V448" stroke="#d6d8d3"/>
+<text x="383" y="148" font-size="14" font-weight="400" fill="#24383d" text-anchor="middle">80%</text>
+<path d="M383 158V448" stroke="#d6d8d3"/>
+<text x="483" y="148" font-size="14" font-weight="400" fill="#24383d" text-anchor="middle">85%</text>
+<path d="M483 158V448" stroke="#d6d8d3"/>
+<text x="583" y="148" font-size="14" font-weight="400" fill="#24383d" text-anchor="middle">90%</text>
+<path d="M583 158V448" stroke="#d6d8d3"/>
+<text x="32" y="190" font-size="17" font-weight="700" fill="#24383d" text-anchor="start">0009b</text>
+<path d="M289.20000000000005 184 H465.234" stroke="#a5b9b3" stroke-width="4"/>
+<circle cx="289.20000000000005" cy="184" r="6" fill="#93421d"/>
+<text x="277.20000000000005" y="189" font-size="15" font-weight="700" fill="#93421d" text-anchor="end">75.31%</text>
+<circle cx="465.234" cy="184" r="6" fill="#006659"/>
+<text x="477.234" y="189" font-size="15" font-weight="700" fill="#006659" text-anchor="start">84.11%</text>
+<text x="761" y="190" font-size="17" font-weight="700" fill="#93421d" text-anchor="middle">546</text>
+<text x="865" y="190" font-size="17" font-weight="700" fill="#006659" text-anchor="middle">477</text>
+<text x="974" y="190" font-size="17" font-weight="700" fill="#24383d" text-anchor="middle">69</text>
+<text x="32" y="237" font-size="17" font-weight="700" fill="#24383d" text-anchor="start">0139</text>
+<path d="M406.2740000000001 231 H495.9740000000001" stroke="#a5b9b3" stroke-width="4"/>
+<circle cx="406.2740000000001" cy="231" r="6" fill="#93421d"/>
+<text x="394.2740000000001" y="236" font-size="15" font-weight="700" fill="#93421d" text-anchor="end">81.16%</text>
+<circle cx="495.9740000000001" cy="231" r="6" fill="#006659"/>
+<text x="507.9740000000001" y="236" font-size="15" font-weight="700" fill="#006659" text-anchor="start">85.65%</text>
+<text x="761" y="237" font-size="17" font-weight="700" fill="#93421d" text-anchor="middle">172</text>
+<text x="865" y="237" font-size="17" font-weight="700" fill="#006659" text-anchor="middle">155</text>
+<text x="974" y="237" font-size="17" font-weight="700" fill="#24383d" text-anchor="middle">17</text>
+<text x="32" y="284" font-size="17" font-weight="700" fill="#24383d" text-anchor="start">0500p2</text>
+<path d="M353.908 278 H493.316" stroke="#a5b9b3" stroke-width="4"/>
+<circle cx="353.908" cy="278" r="6" fill="#93421d"/>
+<text x="341.908" y="283" font-size="15" font-weight="700" fill="#93421d" text-anchor="end">78.55%</text>
+<circle cx="493.316" cy="278" r="6" fill="#006659"/>
+<text x="505.316" y="283" font-size="15" font-weight="700" fill="#006659" text-anchor="start">85.52%</text>
+<text x="761" y="284" font-size="17" font-weight="700" fill="#93421d" text-anchor="middle">550</text>
+<text x="865" y="284" font-size="17" font-weight="700" fill="#006659" text-anchor="middle">492</text>
+<text x="974" y="284" font-size="17" font-weight="700" fill="#24383d" text-anchor="middle">58</text>
+<text x="32" y="331" font-size="17" font-weight="700" fill="#24383d" text-anchor="start">841</text>
+<path d="M345.69599999999997 325 H501.2900000000001" stroke="#a5b9b3" stroke-width="4"/>
+<circle cx="345.69599999999997" cy="325" r="6" fill="#93421d"/>
+<text x="333.69599999999997" y="330" font-size="15" font-weight="700" fill="#93421d" text-anchor="end">78.13%</text>
+<circle cx="501.2900000000001" cy="325" r="6" fill="#006659"/>
+<text x="513.2900000000001" y="330" font-size="15" font-weight="700" fill="#006659" text-anchor="start">85.91%</text>
+<text x="761" y="331" font-size="17" font-weight="700" fill="#93421d" text-anchor="middle">146</text>
+<text x="865" y="331" font-size="17" font-weight="700" fill="#006659" text-anchor="middle">135</text>
+<text x="974" y="331" font-size="17" font-weight="700" fill="#24383d" text-anchor="middle">11</text>
+<text x="32" y="378" font-size="17" font-weight="700" fill="#24383d" text-anchor="start">Paris 4</text>
+<path d="M324.576 372 H490.2399999999999" stroke="#a5b9b3" stroke-width="4"/>
+<circle cx="324.576" cy="372" r="6" fill="#93421d"/>
+<text x="312.576" y="377" font-size="15" font-weight="700" fill="#93421d" text-anchor="end">77.08%</text>
+<circle cx="490.2399999999999" cy="372" r="6" fill="#006659"/>
+<text x="502.2399999999999" y="377" font-size="15" font-weight="700" fill="#006659" text-anchor="start">85.36%</text>
+<text x="761" y="378" font-size="17" font-weight="700" fill="#93421d" text-anchor="middle">1,431</text>
+<text x="865" y="378" font-size="17" font-weight="700" fill="#006659" text-anchor="middle">1,269</text>
+<text x="974" y="378" font-size="17" font-weight="700" fill="#24383d" text-anchor="middle">162</text>
+<text x="32" y="434" font-size="17" font-weight="700" fill="#24383d" text-anchor="start">1667 *</text>
+<path d="M320.508 428 H492.9279999999999" stroke="#a5b9b3" stroke-width="4"/>
+<circle cx="320.508" cy="428" r="6" fill="#93421d"/>
+<text x="308.508" y="433" font-size="15" font-weight="700" fill="#93421d" text-anchor="end">76.88%</text>
+<circle cx="492.9279999999999" cy="428" r="6" fill="#006659"/>
+<text x="504.9279999999999" y="433" font-size="15" font-weight="700" fill="#006659" text-anchor="start">85.50%</text>
+<text x="761" y="434" font-size="17" font-weight="700" fill="#93421d" text-anchor="middle">1,002</text>
+<text x="865" y="434" font-size="17" font-weight="700" fill="#006659" text-anchor="middle">864</text>
+<text x="974" y="434" font-size="17" font-weight="700" fill="#24383d" text-anchor="middle">138</text>
+<text x="32" y="486" font-size="15" font-weight="400" fill="#24383d" text-anchor="start">* Segment 1667 was added after fixing the schedule. Counts measure coverage, not recognition accuracy.</text>
+</g></svg>

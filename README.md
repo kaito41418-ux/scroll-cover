@@ -2,7 +2,30 @@
 
 Use a short ink-detection training run to see more distinct, supervised papyrus. This CPU sampler reorders existing 256 × 256 flat training crops before their CT data is read. It favors pixels at least 32 pixels from the crop boundary, where more surrounding texture is available. It leaves the training masks and the full set of crops unchanged.
 
-On five Vesuvius Challenge segments, including data from **EduceLab-Scrolls**, the first half of the schedule reached **87.86%** of accessible marked ink in crop interiors, versus **73.43%** for uniform shuffling. With the tutorial’s additional 5% ink bounding-box gate, the figures were **78.05%** and **73.15%**. This measures input coverage. The effect on a trained model's accuracy and on the legibility of letters remains untested.
+**With the tutorial’s 5% ink bounding-box gate**, starting with a grid phase and then filling gaps reached **85.31%** of accessible marked ink in the first half of the crops. The original greedy order reached 78.05% and random shuffling reached 73.15%. These are equal-weight averages over five Vesuvius Challenge segments, including data from **EduceLab-Scrolls**.
+
+On **1667**, a sixth segment evaluated after fixing the rule, the same schedule reached **85.50%** in 927 crops. Reaching 80% took **864 crops**, down from 1,002 with the greedy order. A crop counts once even if multiple pixels in it are annotated. These measurements describe exposure to training data. Model accuracy, disk throughput and the legibility of the letters remain untested.
+
+![Ink exposure at a matched budget, and crop counts to reach 80% on each of six segments](paired.svg)
+
+**Without the gate**, keep the default greedy schedule. It reached 87.86% on the original five segments and 87.55% on 1667 at half budget. The new schedule reached 87.63% and 87.51% respectively.
+
+## How to choose the order
+
+For training coordinates on a 128-pixel grid that have already passed the 5% gate, use `--phase-first` with `--coords`, or pass `start_with_phase=True` to `villa_order`. Use the default for mask-only lists or grids aligned only to 32 pixels.
+
+On a half-stride grid, taking every second window horizontally and vertically creates four groups. The first quarter of the schedule follows the groups in descending order of total supervised interior area, with denser crops first within each group. After that quarter, the sampler zeroes the already exposed interior cells in a working copy and greedily fills the gaps. It retains every input row. This combines the early advantage of phase order with the later advantage of gap filling.
+
+| 5% gate | Crops available | Random | Phase | Greedy | Phase first |
+|---|---:|---:|---:|---:|---:|
+| Five segments, quarter budget | 5,416 | 44.82% | 55.39% | 50.27% | 55.39% |
+| Five segments, half budget | 5,416 | 73.15% | 74.54% | 78.05% | 85.31% |
+| 1667, quarter budget | 1,855 | 45.15% | 55.65% | 48.97% | 55.65% |
+| 1667, half budget | 1,855 | 73.17% | 74.39% | 76.88% | 85.50% |
+
+The first five segments informed the design. The separate check uses one more segment, `1667/w013_20240304141531_2um`. This is a check of the schedule on new annotations, not a held-out model evaluation. The five original segments required 2,528 crops in total to reach 80% separately on each segment, down from 2,845 for greedy.
+
+### Original three-way comparison
 
 ![Five segments with random, phase and greedy coverage at a matched crop count](coverage.svg)
 
@@ -44,7 +67,14 @@ python masks.py data
 python evaluate.py data
 python filtered.py data
 python figure.py
+python compare.py data paired.json
+python fetch.py holdout --holdout
+python masks.py holdout
+python compare.py holdout holdout.json
+python paired_figure.py
 ```
+
+Keep the two data folders separate. [Five-segment results](paired.json) and [sixth-segment results](holdout.json) use direct grid slices to track each cell's first visit. Each array contains supervised coverage at quarter and half budget, marked ink coverage at quarter and half budget (all percentages), and the number of crops to reach 80% of reachable marked ink. The random row averages 32 shuffles. The sixth segment has its own [checksums](holdout-sha256.json).
 
 The [official tutorial](https://scrollprize.org/tutorial5) sets a 256 × 256 spatial window, half stride and a 5% minimum labeled coverage. We compare orders within two *fixed* pools. The first uses all occupied 128 × 128 supervision-cell origins. The second applies the scale-zero default discovery rule on top of those origins, requiring the rectangle bounding the nonzero ink pixels to cover at least 5% of the clipped window. The second pool uses labels during discovery. Neither ranking uses ink labels. No validation split or CT intensities enter this coverage experiment.
 

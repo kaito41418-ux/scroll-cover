@@ -7,10 +7,47 @@ import numpy as np
 import tifffile as tif
 
 from filtered import discovery
-from schedule import cells, origins, permutation, villa_order
+from schedule import cells, origins, permutation, phase_first, villa_order
+from compare import compare
 
 
 class Tests(unittest.TestCase):
+    def test_phase_then_unseen(self):
+        # For 16 equally weighted windows the first four are a parity class.
+        a = np.ones((20, 20), dtype=np.uint16)
+        c = np.array([(y * 128, x * 128) for y, x in np.ndindex(4, 4)])
+        order = phase_first(a, c)
+        self.assertEqual(order[:4].tolist(), [0, 2, 8, 10])
+        np.testing.assert_array_equal(np.sort(order), np.arange(16))
+        np.testing.assert_array_equal(phase_first(a, c), order)
+        left = a.copy()
+        def box(i):
+            y, x = c[i] // 32
+            return np.s_[y+1:y+7, x+1:x+7]
+        for step, selected in enumerate(order):
+            if step >= 4:
+                gain = max(left[box(i)].sum() for i in order[step:])
+                self.assertEqual(left[box(selected)].sum(), gain)
+            left[box(selected)] = 0
+        self.assertTrue(a.all())
+
+    def test_phase_edge_cases(self):
+        a = np.zeros((10, 10), dtype=np.uint16)
+        self.assertEqual(phase_first(a, []).size, 0)
+        for n in (1, 2, 3, 4, 7, 19):
+            c = [[128, 128]] * n
+            self.assertEqual(sorted(phase_first(a, c)), list(range(n)))
+        with self.assertRaises(ValueError):
+            phase_first(a, [[0, 32]])
+
+    def test_independent_pixel_counts(self):
+        a = np.ones((20, 20), dtype=np.int64)
+        c = np.array([(y * 256, x * 256) for y, x in np.ndindex(2, 2)])
+        # All four crops have disjoint interiors. The rest is unreachable.
+        stats = compare(a, a, c)
+        for method in ["random", "hybrid", "phase", "greedy"]:
+            self.assertEqual(stats[method], [25, 50, 25, 50, 4])
+
     def test_ink_gate_matches_direct_slices(self):
         with TemporaryDirectory() as root:
             path = Path(root) / "ink.tif"
@@ -74,6 +111,8 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 villa_order(root / "m", [p])
             self.assertEqual(villa_order(root / "m", [p], root / "v"), [0])
+            self.assertEqual(villa_order(root / "m", [p], root / "v",
+                                         start_with_phase=True), [0])
             p.is_validation = True
             with self.assertRaises(ValueError):
                 villa_order(root / "m", [p], root / "v")

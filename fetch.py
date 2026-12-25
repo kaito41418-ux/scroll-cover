@@ -14,14 +14,17 @@ SEGMENTS = {
 }
 
 
-def fetch(folder):
+def fetch(folder, holdout=False):
     folder.mkdir(exist_ok=True, parents=True)
-    manifest = json.loads(Path(__file__).with_name("sha256.json").read_text())
+    filename = "holdout-sha256.json" if holdout else "sha256.json"
+    manifest = json.loads(Path(__file__).with_name(filename).read_text())
     batch = []
-    for name, segment in SEGMENTS.items():
+    segments = {"1667": "w013_20240304141531_2um"} if holdout else SEGMENTS
+    for name, segment in segments.items():
         for kind in ["supervision_mask", "inklabels"]:
             local = folder / f"{name}_{kind}.tif"
-            remote = f"ink/{name}/{segment}/{segment}_{kind}.tif"
+            stem = segment.removesuffix("_2um") if holdout else segment
+            remote = f"ink/{name}/{segment}/{stem}_{kind}.tif"
             if not local.exists():
                 batch.append((remote, local))
     if batch:
@@ -39,4 +42,10 @@ def fetch(folder):
 
 
 if __name__ == "__main__":
-    fetch(Path(sys.argv[1]))
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--holdout", action="store_true")
+    args = parser.parse_args()
+    fetch(args.folder, args.holdout)
